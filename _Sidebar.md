@@ -1,1 +1,6 @@
 * [Home](https://github.com/acoboh/query-filter-jpa/wiki)
+* [String Filters](https://github.com/acoboh/query-filter-jpa/wiki/String-Filters)
+* [JPA Relations](https://github.com/acoboh/query-filter-jpa/wiki/JPA-Relations)
+* [SpEL Expressions](https://github.com/acoboh/query-filter-jpa/wiki/SpEL-Expressions)
+* [Subqueries](https://github.com/acoboh/query-filter-jpa/wiki/Subqueries)
+* [OpenAPI Documentation](https://github.com/acoboh/query-filter-jpa/wiki/OpenAPI-Documentation)

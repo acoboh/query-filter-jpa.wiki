@@ -67,7 +67,6 @@ public class PostBlog {
 Once you import the library, creating new filters becomes remarkably easy. To create your first filter, you only need to specify it within a new class.
 
 ```java
-
 @QFDefinitionClass(PostBlog.class) // Select the entity related model
 public class PostFilterDef {
 
