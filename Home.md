@@ -19,9 +19,12 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
 </dependency>
 ``` 
+
+> **_NOTE_**: This version is only supported for Spring Boot 2.7.X. The version for Spring Boot 3 is coming soon.
+
 <!-- <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>

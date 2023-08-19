@@ -1,7 +1,5 @@
 If you use Swagger-UI with OpenAPI 3 documentation, you can easily expose an automatic generated documentation of the filter. 
 
-
-
 You can easily enable with the following custom annotation on the main class:
 
 ```java
