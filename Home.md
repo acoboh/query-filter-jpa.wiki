@@ -15,21 +15,43 @@ The QueryFilterJPA Library adds the possibility of creating custom filters with 
 
 You can install the library by adding the following dependency to your project's `pom.xml` file:
 
+#### Spring Boot 2.7.X
+
 ```xml
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
 </dependency>
 ``` 
 
-> **_NOTE_**: This version is only supported for Spring Boot 2.7.X. The version for Spring Boot 3 is coming soon.
+#### Spring Boot 3.1.X
+
+```xml
+<dependency>
+    <groupId>io.github.acoboh</groupId>
+    <artifactId>query-filter-jpa-3</artifactId>
+    <version>0.0.3</version>
+</dependency>
+```
 
 <!-- <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
     <version>${project-version}</version>
 </dependency> -->
+
+# Configuration
+
+#### Spring Boot 2.7.X
+
+If you are running the Query Filter version for Spring Boot 2.7.X, you need to configure Hibernate to use the extended functions for PostgreSQL Arrays. To do that, you need to add the following property to hibernate:
+
+```properties
+hibernate.metadata_builder_contributor="io.github.acoboh.query.filter.jpa.contributor.QfMetadataBuilderContributor"
+```
+
+> **_NOTE_**: This is not necessary for Spring Boot 3.1.X version
 
 
 # Getting Started
