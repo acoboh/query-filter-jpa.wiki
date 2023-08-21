@@ -42,7 +42,7 @@ The name of the property will be the field name used on the string filter _(Exam
 
 ## QFElements
 
-You can agregate multiple `@QFElement` annotations for the same element of the filter. An example could be match multiple columns. 
+You can aggregate multiple `@QFElement` annotations for the same element of the filter. An example could be match multiple columns. 
 
 ```java
 @QFElements({ 
@@ -76,7 +76,7 @@ private String search;
 WHERE name like '%text%' OR description like '%text%'
 ```
 
-## QFDate
+## QFDate
 
 If the filter element is a Date, you must specify the format with the `@QFDate` annotation.
 
@@ -117,7 +117,7 @@ WHERE createDate >= '2023-01-01T12:30:00Z'
 
 To change the Zone ID you can use the `zoneOffset` property.
 
-## QFSortable
+## QFSortable
 
 The annotation `@QFSortable` can be used to create a element only to be filterable, you can create a filter with the annotation.
 
