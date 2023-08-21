@@ -174,8 +174,17 @@ public class PostRestController {
 ```
 
 ## QFDiscriminator
+
+_Coming soon more documentation_
+
 ## QFJsonElement
+
+_Coming soon more documentation_
 
 # Predicates
 
+_Coming soon more documentation_
+
 ## QFPredicate
+
+_Coming soon more documentation_
