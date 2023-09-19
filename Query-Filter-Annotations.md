@@ -161,30 +161,265 @@ private String userId;
 @RequestMapping("/posts")
 public class PostRestController {
 
-	@Autowired
-	private UserRepository repository;
+    @Autowired
+    private UserRepository repository;
 
-	@GetMapping
-	public List<PostBlog> getPosts(
-			@QFParam(PostFilterDef.class) @RequestParam(required = false) QueryFilter<PostBlog> filter) {
+    @GetMapping
+    public List<PostBlog> getPosts(
+            @QFParam(PostFilterDef.class) @RequestParam(required = false) QueryFilter<PostBlog> filter) {
         filter.addNewField("userId", QFOperationEnum.NOT_EQUAL, "ADMIN");
-		return repository.findAll(filter);
-	}
+        return repository.findAll(filter);
+    }
 }
 ```
 
 ## QFDiscriminator
 
-_Coming soon more documentation_
+If you are using `@DiscriminatorColumn` or **JPA**, you can filter by the type. For example, if you have the following entities:
+
+```java
+// Base entity class
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(discriminatorType = DiscriminatorType.INTEGER, name = "topic_type_id", columnDefinition = "SMALLINT")
+public class Topic {
+    // CODE
+}
+
+// Discriminator class
+@Entity
+@DiscriminatorValue("1")
+public class Post extends Topic {
+    // CODE
+}
+
+// Discriminator class
+@Entity
+@DiscriminatorValue("2")
+public class Announcement extends Topic {
+    // CODE
+}
+```
+
+Now, on the QueryFilterDefinition class you can specify a filter for *Discriminator* types.
+
+```java
+@QFDiscriminator({ 
+    @QFDiscriminator.Value(name = "ANNOUNCEMENT", type = Announcement.class),
+    @QFDiscriminator.Value(name = "POST", type = Post.class) 
+})
+private String type;
+```
+
+An example of usage will be with the following filters:
+
+```log
+type=eq:POST
+type=in:ANNOUNCEMENT,POST
+type=ne:POST
+```
+
+> **_NOTE_** Only the available classes on the `@QFDiscriminator` annotation, can be used. If you have multiple *Discriminators*, you need to declare all of them.
+
 
 ## QFJsonElement
 
-_Coming soon more documentation_
+Another feature allowed on the **Query Filter** library, is to filter on **jsonb** columns of **PostgreSQL**. To use that feature, you need to use the `@QFJsonElement` annotation.
+
+```java
+@Entity
+@TypeDef(name = "jsonb", typeClass = JsonBinaryType.class)
+public class ModelJson {
+
+    // Mode data
+
+    @Type(type = "jsonb")
+    @Column(columnDefinition = "jsonb")
+    private Map<String, String> jsonbData;
+}
+```
+
+> **_NOTE_**: JsonBinaryType is a feature from [Hypersistence Utils Library][hypersistence-github]
+
+Now, on the filter, you need to specify the annotation.
+
+```java
+@QFJsonElement(value = "jsonbData")
+private String jsonb;
+```
+
+The usage of this field is a little bit different. You need to specify the key and the value of the json like this:
+
+```log
+jsonb=eq:{'key':'value'}
+```
+
+The filter will return all the entities with the key-value pair on the *jsonbData* column.
+
+> **_NOTE_**: The **Query Filter** library will use the `jsonb_extract_path_text` function of PostgreSQL to obtain jsonb data.
+
+The previous filter will execute the following where:
+
+```sql
+WHERE jsonb_extract_path_text(jsonb_data, 'key') = 'value'
+```
+
+The only available operations are:
+- eq
+- ne
+- like
+- starts
+- ends
 
 # Predicates
 
-_Coming soon more documentation_
+By default, all the fields filtered will be use an *AND* to concatenate on the same *WHERE* but you can define multiple predicates to merge OR and AND operations. To use that, you need to define the `@QFPredicate` annotation on the **Query Filter Definition** class.
 
 ## QFPredicate
 
-_Coming soon more documentation_
+The `@QFPredicate` annotation allows you to create multiple **predicates** by expressions. An example can be the following one:
+
+```java
+@QFDefinitionClass(PostBlog.class)
+@QFPredicate(name = FilterBlogPredicatesDef.OR_LIKES, expression = "likes OR commentLikes")
+public class FilterBlogPredicatesDef {
+
+    public static final String OR_LIKES = "or-likes";
+
+    @QFElement("likes")
+    private int likes;
+
+    @QFElement("comments.likes")
+    private int commentLikes;
+
+    @QFElement("author")
+    private String author;
+}
+```
+
+Now, you can use the predicate **or-likes** and now, if you filter with the **predicate** active, the fields will be use an **OR** instead of an **AND**.
+
+```log
+likes=gt:30&commentLikes=gt:50
+```
+
+```sql
+WHERE likes > 30 OR commentLikes > 50
+```
+
+### Default predicate
+
+You can configure a default **predicate** on the `@QFDefinitionClass` annotation.
+
+```java
+@QFDefinitionClass(value = PostBlog.class, defaultPredicate = FilterBlogPredicatesDef.OR_LIKES)
+```
+
+### Missing fields on the expression
+
+By default, all the predicates will include the missing fields on a surrounding **AND** operation. 
+
+```log
+likes=gt:30&commentLikes=gt:50&author=eq:Adrian
+```
+
+```sql
+WHERE (likes > 30 OR commentLikes > 50) AND author = 'Adrian'
+```
+
+You can configure the `@QFPredicate` annotation to select the surrounding operation and select an OR for the missing fields or you can disable all the extra fields. For example, if you have the following predicate:
+
+```java
+@QFPredicate(name = FilterBlogPredicatesDef.OR_LIKES, expression = "likes OR commentLikes", includeMissing = false)
+```
+
+And use the following filter:
+
+```log
+likes=gt:30&commentLikes=gt:50&author=eq:Adrian
+```
+
+The `author` field will be ignored and the SQL will be only:
+
+```sql
+WHERE likes > 30 OR commentLikes > 50
+```
+
+
+
+### Multiple predicate
+
+You can define multiple `@QFPredicate` annotations on the same class. 
+
+```java
+@QFDefinitionClass(PostBlog.class)
+@QFPredicate(name = FilterBlogPredicatesDef.OR_LIKES, expression = "likes OR commentLikes")
+@QFPredicate(name = FilterBlogPredicatesDef.AND_LIKES, expression = "likes AND commentLikes")
+@QFPredicate(name = FilterBlogPredicatesDef.OR_ONLY_AUTHORS, expression = "author OR commentAuthor", includeMissing = false)
+@QFPredicate(name = FilterBlogPredicatesDef.OR_AUTHORS, expression = "author OR commentAuthor", includeMissing = true)
+public class FilterBlogPredicatesDef {
+
+    /**
+     * Or likes predicate name
+     */
+    public static final String OR_LIKES = "or-likes";
+
+    /**
+     * And likes predicate name
+     */
+    public static final String AND_LIKES = "and-likes";
+
+    /**
+     * Or only with authors predicate name
+     */
+    public static final String OR_ONLY_AUTHORS = "or-only-authors";
+
+    /**
+     * Or only authors include missing predicate name
+     */
+    public static final String OR_AUTHORS = "or-authors";
+
+    @QFElement("likes")
+    private int likes;
+
+    @QFElement("comments.likes")
+    private int commentLikes;
+
+    @QFElement("author")
+    private String author;
+
+    @QFElement("comments.author")
+    private String commentAuthor;
+
+    @QFElement("postType")
+    private String postType;
+}
+```
+
+Now, you can select the predicate at runtime. 
+
+```java
+@Autowired
+private PostBlogRepository repository;
+
+public List<PostBlog> findPostBlog(QueryFilter<PostBlog> qf){
+    qf.setPredicate(FilterBlogPredicatesDef.OR_LIKES); // Now use the 'likes OR commentLikes' expression
+    return repository.findAll(qf);
+}
+```
+
+Or you can clear the default one:
+
+```java
+@Autowired
+private PostBlogRepository repository;
+
+public List<PostBlog> findPostBlog(QueryFilter<PostBlog> qf){
+    qf.clearPredicate(); // Now use AND for all fields
+    return repository.findAll(qf);
+}
+```
+
+
+
+[hypersistence-github]: https://github.com/vladmihalcea/hypersistence-utils

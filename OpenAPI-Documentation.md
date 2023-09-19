@@ -7,7 +7,7 @@ First of all, you need to include de Query Filter OpenAPI library
 ```xml
 <dependency>
     <groupId>io.github.acoboh</groupId>
-    <artifactId>query-filter-jpa</artifactId>
+    <artifactId>query-filter-jpa-openapi</artifactId>
     <version>0.0.3</version>
 </dependency>
 ``` 
@@ -17,7 +17,7 @@ First of all, you need to include de Query Filter OpenAPI library
 ```xml
 <dependency>
     <groupId>io.github.acoboh</groupId>
-    <artifactId>query-filter-jpa-3</artifactId>
+    <artifactId>query-filter-jpa-openapi-3</artifactId>
     <version>0.0.3</version>
 </dependency>
 ```
