@@ -1,6 +1,6 @@
 If you use Swagger-UI with OpenAPI 3 documentation, you can easily expose an automatic generated documentation of the filter. 
 
-First of all, you need to include de Query Filter OpenAPI library
+The only thing you need to do is add the dependency for Query Filter OpenAPI library
 
 #### Spring Boot 2.7.X
 
@@ -8,7 +8,7 @@ First of all, you need to include de Query Filter OpenAPI library
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-openapi</artifactId>
-    <version>0.0.4</version>
+    <version>0.1.0</version>
 </dependency>
 ``` 
 
@@ -18,14 +18,8 @@ First of all, you need to include de Query Filter OpenAPI library
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-openapi-3</artifactId>
-    <version>0.0.4</version>
+    <version>0.1.0</version>
 </dependency>
-```
-
-You can easily enable with the following custom annotation on the main class:
-
-```java
-@EnableQueryFilterOpenApi(basePackageClasses = PostRestController.class)
 ```
 
 > **_NOTE_**: The `basePackageClasses` and `basePackages` are not required by default

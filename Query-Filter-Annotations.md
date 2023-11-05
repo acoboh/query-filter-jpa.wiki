@@ -15,6 +15,7 @@ There are other available options on the `@QFDefinitionClass` annotation:
 - **sortProperty** _(String)_: Used to change the key used to sort any property. Useful when you have a filter element called `sort` _(Default: `sort`)_
 - **distinct** _(Boolean)_: Enable or disable distinct on JPA Query _(Default: `true`)_
 - **defaultPredicate** _(String)_: Used to select a default predicate. Empty if no predicated must be used. [To see info about predicates [click here](#predicates)]
+- **defaultSort** _(`@QFDefaultSort[]`)_: Used to create a default sorting option. If the string-filter has sort options, it will be ignored. You can override also programmatically with any of the sort methods on the `QueryFilter` class. The order of each `@QFDefaultSort` annotation is important.
 
 ## QFElement
 

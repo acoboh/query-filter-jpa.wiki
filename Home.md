@@ -21,7 +21,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa</artifactId>
-    <version>0.0.4</version>
+    <version>0.1.0</version>
 </dependency>
 ``` 
 
@@ -31,15 +31,9 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
-    <version>0.0.4</version>
+    <version>0.1.0</version>
 </dependency>
 ```
-
-<!-- <dependency>
-    <groupId>io.github.acoboh</groupId>
-    <artifactId>query-filter-jpa-3</artifactId>
-    <version>${project-version}</version>
-</dependency> -->
 
 # Configuration
 
@@ -52,6 +46,7 @@ hibernate.metadata_builder_contributor="io.github.acoboh.query.filter.jpa.contri
 ```
 
 > **_NOTE_**: This is not necessary for Spring Boot 3.1.X version
+> **_NOTE_**: To see more information about Array Types, see [documentation]((https://github.com/acoboh/query-filter-jpa/wiki/Array-Types))
 
 
 # Getting Started
