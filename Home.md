@@ -46,7 +46,7 @@ hibernate.metadata_builder_contributor="io.github.acoboh.query.filter.jpa.contri
 ```
 
 > **_NOTE_**: This is not necessary for Spring Boot 3.1.X version
-> **_NOTE_**: To see more information about Array Types, see [documentation]((https://github.com/acoboh/query-filter-jpa/wiki/Array-Types))
+> **_NOTE_**: To see more information about Array Types, see [documentation](https://github.com/acoboh/query-filter-jpa/wiki/Array-Types)
 
 
 # Getting Started
@@ -154,7 +154,7 @@ public class PostRestController {
 
 	@GetMapping
 	public List<PostBlog> getPosts(
-			@RequestParam(required = false) @QFParam(PostFilterDef.class) QueryFilter<PostBlog> filter) {
+			@RequestParam(required = false, defaultValue = "") @QFParam(PostFilterDef.class) QueryFilter<PostBlog> filter) {
 		return repository.findAll(filter);
 	}
 }

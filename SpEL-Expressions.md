@@ -79,7 +79,7 @@ public class CommentsRestController {
 
 	@GetMapping
 	public List<CommentsBlog> getPosts(@PathVariable("pid") String postId,
-			@RequestParam(required = false) @QFParam(CommentsFilterDef.class) QueryFilter<CommentsBlog> filter) {
+			@RequestParam(required = false, defaultValue = "") @QFParam(CommentsFilterDef.class) QueryFilter<CommentsBlog> filter) {
 		// CODE
 	}
 }
