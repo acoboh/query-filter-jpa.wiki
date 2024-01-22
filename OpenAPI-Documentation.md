@@ -22,8 +22,6 @@ The only thing you need to do is add the dependency for Query Filter OpenAPI lib
 </dependency>
 ```
 
-> **_NOTE_**: The `basePackageClasses` and `basePackages` are not required by default
-
 If you run again the project, the OpenAPI documentation will be generated successfully now.
 
 [[images/swagger-example-posts.png]]

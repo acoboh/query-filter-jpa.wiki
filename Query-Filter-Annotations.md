@@ -40,6 +40,7 @@ The name of the property will be the field name used on the string filter _(Exam
 - **isSpPELExpression**: Used to determine the default value as a SpEL Expression _[See more documentation [here](https://github.com/acoboh/query-filter-jpa/wiki/SpEL-Expressions)]_
 - **blankIgnore**: Can specify if any filter property is null or empty, will be ignored and removed from the filter
 - **order**: Order for resolver filter. It its needed if any `QFilterElement` is a SpEL and needs the values from previous fields
+- **autoFetch**: If the filter is sortable, you can active Fetch Load automatically allowing sort by nested relations of the root entity.
 
 ## QFElements
 
@@ -132,6 +133,8 @@ The element filter now can only be used to sort by that column but can not be fi
 ```log
 sort=+lastTimestampSortable
 ```
+
+You can disable auto fetch also with the property `autoFetch = false` to perform only joins with other relations.
 
 ## QFBlockParsing
 
@@ -271,6 +274,37 @@ The only available operations are:
 - like
 - starts
 - ends
+
+## QFCollectionElement
+
+Another feature present since 0.2.0 release is the `@QFCollectionElement` annotation. It allows to filter with the size of a one to many relation.
+
+```java
+@QFCollectionElement("comments")
+private String numComments;
+```
+
+An example will be the following filter:
+
+```log
+numComments=gte:15
+```
+
+```sql
+SELECT pb FROM PostBlog pb WHERE (
+    SELECT count(c.pbid) 
+    FROM Comments c
+    where c.pbid = pb.id
+) > 15
+```
+
+The only available operations are:
+- eq
+- ne
+- gt
+- gte
+- lt
+- lte
 
 # Predicates
 

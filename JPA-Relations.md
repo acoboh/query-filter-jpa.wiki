@@ -94,15 +94,18 @@ SELECT pb FROM PostBlog pb JOIN Comment c on pb.id = c.post_blog_id WHERE c.like
 
 # Sort with relations
 
-If you want to sort by fields from related classes, by default you will encounter an error when executing the query if you don't configure your repository correctly. This is because by default, the generated query will look like this:
+If you want to sort by fields from related classes, by default **QueryFilter** fetch the relations to reach the final property allowing sorts. 
 
 ```log
 sort=+commentsLikes
 ```
 ```sql
-SELECT pb FROM PostBlog pb JOIN Comment c on pb.id = c.post_blog_id ORDER BY commentsLikes ASC
+SELECT pb.id, 
+	-- All needed properties of the PostBlog 
+	c.commentsLikes 
+FROM PostBlog pb 
+FETCH JOIN Comment c on pb.id = c.post_blog_id 
+ORDER BY c.commentsLikes ASC
 ```
 
-The thrown error will indicate that the sorted field must be included in the select part. To avoid that error, you can use **EntityGraphs** to include that fields.
-
-> **_NOTE_**: Suggested to use the [Cosium - Spring Data JPA EntityGraph](https://github.com/Cosium/spring-data-jpa-entity-graph) library for dynamic entity graphs. It allows to use the **EntityGraphJpaSpecificationExecutor** interface on repositories to select dynamically the desired entity graph.
+You can disable the auto-fetch modifying the property `autoFetch` on `@QFElement` and `@QFSortable` annotations and enable the fetch relations with a custom **Entity-Graph**.

@@ -21,7 +21,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ``` 
 
@@ -31,7 +31,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ```
 
@@ -81,6 +81,9 @@ public class PostBlog {
 	@Enumerated(EnumType.STRING)
 	private PostType postType;
 
+	@OneToMany(mappedBy = "post")
+	private List<Comment> comments;
+
 }
 ```
 
@@ -113,6 +116,9 @@ public class PostFilterDef {
 	@QFBlockParsing
 	private boolean published;
 
+	@QFCollectionElement("comments")
+	private int comments;
+
 }
 ```
 
@@ -122,6 +128,7 @@ With the class annotation @QFDefinitionClass, you specify the entity model on wh
 - `@QFDate`: Specifies that the selected field is a date. You can select the format of the text to be parsed. _(The default format is **yyyy-MM-dd'T'HH:mm:ss'Z'** and the timezone is **UTC**)_
 - `@QFSortable`: Specifies that the field is only sortable and cannot be filtered. This is useful when you only want to enable sorting by a field but do not want it to be filterable. _(If you already used the `QFElement` annotation, the field will be sortable by default, and you do not need to use this annotation)_
 - `@QFBlockParsing`: Specifies that this field is blocked during the stage of parsing from the *String* filter to the *QueryFilter* object. If the field is present in the *String*, an exception will be thrown. This is useful when you need to ensure that some fields cannot be filtered by a user but need to be filtered manually in the code. _(For example, usernames, roles, and other sensitive data.)_
+- `QFCollectionElement`: Specifies that this field will be use as the size of the collection. In other words, yo can filter by the size of the relation. _(For example, you can filter post with a number of comments)_
 
 Once you have created that class, there are only two more steps.
 
@@ -170,6 +177,8 @@ Once you have the `QueryFilter<PostBlog>` object, you have multiple options for 
 - Use `filter` object with Repository: You can pass the `filter` object directly to the repository's query method that extends `JpaSpecificationExecutor`. The Query Filter will automatically apply the specified filtering criteria to the query.
 
 Both approaches provide a straightforward and efficient way to work with the Query Filter and retrieve data according to the user's requirements.
+
+> _**NOTE**_: The `@RequestParam` annotation should be parametrized with the `defaultValue = ""` option. If the filter is null, the `QueryFilter` object will be null and the default values will be ignored on the final specification query
 
 # How to write *String Filters*
 
