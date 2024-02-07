@@ -21,7 +21,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
 </dependency>
 ``` 
 
@@ -31,7 +31,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
 </dependency>
 ```
 
@@ -179,6 +179,8 @@ Once you have the `QueryFilter<PostBlog>` object, you have multiple options for 
 Both approaches provide a straightforward and efficient way to work with the Query Filter and retrieve data according to the user's requirements.
 
 > _**NOTE**_: The `@RequestParam` annotation should be parametrized with the `defaultValue = ""` option. If the filter is null, the `QueryFilter` object will be null and the default values will be ignored on the final specification query
+
+If you need to manually create the `QueryFilter` object, You can do so easily. You can `@Autowired` the bean `QFProcessor<F,E>`. `F` will be the query filter definition class and `E` the entity class. With this bean you can call the method `QueryFilter<E> newQueryFilter(String input, QFParamType type)` which will return the `QueryFilter<E>` object ready for use.
 
 # How to write *String Filters*
 
