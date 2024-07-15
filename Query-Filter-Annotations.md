@@ -454,7 +454,32 @@ public List<PostBlog> findPostBlog(QueryFilter<PostBlog> qf){
     return repository.findAll(qf);
 }
 ```
+# Extends Definitions
 
+> **New on 0.3.0 version**
+
+You can extends query filter definitions classes to create common classes with base filter.
+
+```java
+public class BaseFilterDef {
+    @QFElement("id")
+    private String id;
+}
+
+@QFDefinitionClass(PostBlog.class)
+public class PostBlogFilterDef extends BaseFilterDef {
+    @QFElement("author")
+    private String author;
+}
+
+@QFDefinitionClass(Comments.class)
+public class CommentsFilterDef extends BaseFilterDef {
+    @QFElement("likes")
+    private int likes;
+}
+```
+
+The base filter should only contains common fields on the same path. Now, the filter `PostBlogFilterDef` and `CommentsFilterDef` will have a common query filter element `id`. It is useful when you need to create common filters like permissions based on SpEL expressions, sorts or other common stuffs.
 
 
 [hypersistence-github]: https://github.com/vladmihalcea/hypersistence-utils
