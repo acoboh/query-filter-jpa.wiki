@@ -12,7 +12,6 @@ public class PostFilterDef {
 There are other available options on the `@QFDefinitionClass` annotation:
 
 - **sortable** _(Boolean)_: Used to disable all sortable fields _(Default: `true`)_
-- **sortProperty** _(String)_: Used to change the key used to sort any property. Useful when you have a filter element called `sort` _(Default: `sort`)_
 - **distinct** _(Boolean)_: Enable or disable distinct on JPA Query _(Default: `true`)_
 - **defaultPredicate** _(String)_: Used to select a default predicate. Empty if no predicated must be used. [To see info about predicates [click here](#predicates)]
 - **defaultSort** _(`@QFDefaultSort[]`)_: Used to create a default sorting option. If the string-filter has sort options, it will be ignored. You can override also programmatically with any of the sort methods on the `QueryFilter` class. The order of each `@QFDefaultSort` annotation is important.
@@ -41,6 +40,9 @@ The name of the property will be the field name used on the string filter _(Exam
 - **blankIgnore**: Can specify if any filter property is null or empty, will be ignored and removed from the filter
 - **order**: Order for resolver filter. It its needed if any `QFilterElement` is a SpEL and needs the values from previous fields
 - **autoFetch**: If the filter is sortable, you can active Fetch Load automatically allowing sort by nested relations of the root entity.
+- **subClassMapping**: If the fields is present on a nested `discriminator` class, you can use it to operated them. _[See more documentation [here](https://github.com/acoboh/query-filter-jpa/wiki/FAQ)]_
+- **subClassMappingPath**: Select the level on which the `subClassMapping` change to the discriminator class.
+
 
 ## QFElements
 

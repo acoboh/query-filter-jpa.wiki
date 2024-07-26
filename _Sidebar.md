@@ -6,3 +6,4 @@
 * [Subqueries](https://github.com/acoboh/query-filter-jpa/wiki/Subqueries)
 * [Array Types](https://github.com/acoboh/query-filter-jpa/wiki/Array-Types)
 * [OpenAPI Documentation](https://github.com/acoboh/query-filter-jpa/wiki/OpenAPI-Documentation)
+* [FAQ](https://github.com/acoboh/query-filter-jpa/wiki/FAQ)
