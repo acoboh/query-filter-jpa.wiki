@@ -103,7 +103,7 @@ public class SubclassBEntity extends ParentEntity {
 }
 ```
 
-If you need to query by the `ParentEntity` entity, before the **0.3.0** release it was not possible. After the release you can used the `subClassMapping` property. 
+If you need to query by the `ParentEntity` entity, before the **0.3.0** release it was not possible. After the release you can use the `subClassMapping` property. 
 
 ```java
 @QFDefinitionClass(ParentEntity.class)
