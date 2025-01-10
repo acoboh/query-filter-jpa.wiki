@@ -10,6 +10,7 @@ The QueryFilterJPA Library adds the possibility of creating custom filters with 
 * Create custom predicates for each query filter.
 * Expose filter documentation on endpoints.
 * Create extended OpenAPI documentation with QueryFilter specification.
+* Support for Spring Native on Spring Boot 3
 
 # Installation
 
@@ -21,7 +22,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa</artifactId>
-    <version>0.3.1</version>
+    <version>0.4.0</version>
 </dependency>
 ``` 
 
@@ -31,7 +32,7 @@ You can install the library by adding the following dependency to your project's
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
-    <version>0.3.1</version>
+    <version>0.4.0</version>
 </dependency>
 ```
 
