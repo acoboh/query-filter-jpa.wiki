@@ -10,14 +10,19 @@ Following the OpenAPI documentation, you have several options to filter on each 
 - **gte**: Greater or equal than
 - **lt**: Less than
 - **lte**: Less or equal than
-- **like**: Like _(for string operations)_
-- **starts**: Starts with _(for string operations)_
-- **ends**: Ends with _(for string operations)_
+- **btw**: Between two parameters
+- **like**: Like for strings _(It performs a like '%?%')_
+- **nlike**: Not like for strings _(It performs a not like '%?%')_
+- **rlike**: Regular like for strings _(It performs a like '?')_
+- **starts**: Starts with for strings _(It performs a like '?%' )_
+- **ends**: Ends with _(It performs a like '%?')_
 - **in**: IN (in operator of SQL)
 - **nin**: Not IN (not it operator of SQL)
 - **null**: Is null (is null or is not null. The value must be `false` or `true`)
 - **ovlp**: Overlap _(for PostgreSQL arrays)_
+- **novlp**: Not overlap _(for PostgreSQL arrays)_
 - **containedBy**: Contained by _(for PostgreSQL arrays)_
+- **notContainedBy**: Not contained by _(for PostgreSQL arrays)_
 
 ## RHS Colon
 
@@ -146,4 +151,6 @@ You can use all the following functions if the selected field is *array typed*
 - **in**
 - **nin**
 - **ovlp**
+- **novlp**
 - **containedBy**
+- **notContainedBy**

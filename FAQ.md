@@ -133,8 +133,6 @@ public class FilterRelatedParentEntityDef {
 }
 ```
 
-> **_IMPORTANT_**: On Hibernate 5, the filter will apply a _Inner Join_ on the subclassAEntity table and only data from SubclassA will be returned matching the filter if the field is on the *root*. 
-> On Hibernate 6, it will apply a _Left outer Join_ if the field is on the *root*. Otherwise, it will apply always a _Inner Join_. You chan check the following tests:
-> - Hibernate 5 [DiscriminatorJoinTest](https://github.com/acoboh/query-filter-jpa/blob/main/query-filter-jpa/src/test/java/io/github/acoboh/query/filter/jpa/processor/DiscriminatorJoinTest.java)
+> **_IMPORTANT_**: On Hibernate 6, it will apply a _Left outer Join_ if the field is on the *root*. Otherwise, it will apply always a _Inner Join_. You chan check the following tests:
 > - Hibernate 6 root field [DiscriminatorJoinTest](https://github.com/acoboh/query-filter-jpa/blob/main/query-filter-jpa-3/src/test/java/io/github/acoboh/query/filter/jpa/processor/DiscriminatorJoinTest.java)
 > - Hibernate 6 related field [DiscriminatorRelatedJoinTest](https://github.com/acoboh/query-filter-jpa/blob/main/query-filter-jpa-3/src/test/java/io/github/acoboh/query/filter/jpa/processor/DiscriminatorRelatedJoinTest.java)

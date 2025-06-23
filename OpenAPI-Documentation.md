@@ -2,23 +2,11 @@ If you use Swagger-UI with OpenAPI 3 documentation, you can easily expose an aut
 
 The only thing you need to do is add the dependency for Query Filter OpenAPI library
 
-#### Spring Boot 2.7.X
-
-```xml
-<dependency>
-    <groupId>io.github.acoboh</groupId>
-    <artifactId>query-filter-jpa-openapi</artifactId>
-    <version>0.3.1</version>
-</dependency>
-``` 
-
-#### Spring Boot 3.1.X
-
 ```xml
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-openapi-3</artifactId>
-    <version>0.3.1</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 

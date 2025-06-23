@@ -44,7 +44,9 @@ On the `arrayTyped` fields, you can use the following operations:
 - **in**: _Does the first array contain the second, that is, does each element appearing in the second array equal some element of the first array?_ _(Operator **@>**)_
 - **nin**: Negate the **in** operation
 - **ovlp**: _Do the arrays overlap, that is, have any elements in common?_ _(Operator **&&**)_
+- **novlp**: Negate the **ovlp** operation
 - **containedBy**: _Is the first array contained by the second?_ _(Operator **<@**)_
+- **notContainedBy**: Negate the **containedBy** operation
 
 > **_NOTE from PostgreSQL_**: The array ordering operators (<, >=, etc) compare the array contents element-by-element, using the default B-tree comparison function for the element data type, and sort based on the first difference. 
 

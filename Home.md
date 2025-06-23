@@ -1,58 +1,35 @@
 # Introduction
 
-The QueryFilterJPA Library adds the possibility of creating custom filters with RHS Colon and LHS Brackets with Spring JPA easily. This library is useful for allowing the user to obtain data according to their requirements in an easy way for the programmer. With just a few small configuration classes, users will have the ability to create filters with infinite possibilities.
+> [!CAUTION]
+> Starting from version 1.0.0, support for Spring Boot 2 is deprecated and will no longer be maintained. Please upgrade to Spring Boot 3 for continued support and compatibility.
+
+QueryFilterJPA is a library that enables the creation of powerful and customizable filters for Spring JPA queries using RHS Colon and LHS Brackets syntax. It allows developers to provide end users with flexible data querying capabilities, while keeping the implementation simple and maintainable. With just a few configuration classes, you can empower your APIs with advanced filtering options.
 
 # Features
 
-* Create filter specifications based on Entity Models
-* Convert RHS Colon or LHS Brackets filter into a JPA Query.
-* Manually add fields and block operations on each new filter field.
+* Generate filter specifications based on your Entity Models.
+* Automatically convert RHS Colon or LHS Brackets filters into JPA queries.
+* Manually add or block fields and restrict operations per filter field.
 * Create custom predicates for each query filter.
-* Expose filter documentation on endpoints.
-* Create extended OpenAPI documentation with QueryFilter specification.
-* Support for Spring Native on Spring Boot 3
+* Expose filter documentation directly on your API endpoints.
+* Integrate extended OpenAPI documentation with QueryFilter specifications.
+* Full support for Spring Native on Spring Boot 3.
 
 # Installation
 
-You can install the library by adding the following dependency to your project's `pom.xml` file:
-
-#### Spring Boot 2.7.X
-
-```xml
-<dependency>
-    <groupId>io.github.acoboh</groupId>
-    <artifactId>query-filter-jpa</artifactId>
-    <version>0.4.0</version>
-</dependency>
-``` 
-
-#### Spring Boot 3.1.X
+Add the following dependency to your `pom.xml`:
 
 ```xml
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
-    <version>0.4.0</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
-# Configuration
-
-#### Spring Boot 2.7.X
-
-If you are running the Query Filter version for Spring Boot 2.7.X, you need to configure Hibernate to use the extended functions for PostgreSQL Arrays. To do that, you need to add the following property to hibernate:
-
-```properties
-hibernate.metadata_builder_contributor="io.github.acoboh.query.filter.jpa.contributor.QfMetadataBuilderContributor"
-```
-
-> **_NOTE_**: This is not necessary for Spring Boot 3.1.X version
-> **_NOTE_**: To see more information about Array Types, see [documentation](https://github.com/acoboh/query-filter-jpa/wiki/Array-Types)
-
-
 # Getting Started
 
-First of all, you need an entity model. 
+First, define your entity model. For example:
 
 ```java
 @Entity
@@ -129,7 +106,9 @@ With the class annotation @QFDefinitionClass, you specify the entity model on wh
 - `@QFDate`: Specifies that the selected field is a date. You can select the format of the text to be parsed. _(The default format is **yyyy-MM-dd'T'HH:mm:ss'Z'** and the timezone is **UTC**)_
 - `@QFSortable`: Specifies that the field is only sortable and cannot be filtered. This is useful when you only want to enable sorting by a field but do not want it to be filterable. _(If you already used the `QFElement` annotation, the field will be sortable by default, and you do not need to use this annotation)_
 - `@QFBlockParsing`: Specifies that this field is blocked during the stage of parsing from the *String* filter to the *QueryFilter* object. If the field is present in the *String*, an exception will be thrown. This is useful when you need to ensure that some fields cannot be filtered by a user but need to be filtered manually in the code. _(For example, usernames, roles, and other sensitive data.)_
-- `QFCollectionElement`: Specifies that this field will be use as the size of the collection. In other words, yo can filter by the size of the relation. _(For example, you can filter post with a number of comments)_
+- `QFCollectionElement`: Specifies that this field will be use as the size of the collection. In other words, you can filter by the size of the relation. _(For example, you can filter post with a number of comments)_
+
+> **_NOTE_**: Check all the available annotations in the [Query Filter Annotations](https://github.com/acoboh/query-filter-jpa/wiki/Query-Filter-Annotations) section.
 
 Once you have created that class, there are only two more steps.
 
@@ -139,7 +118,7 @@ The first step is to enable the **Query Filter** bean processors. You can do tha
 @EnableQueryFilter(basePackageClasses = PostFilterDef.class)
 ```
 
-> **_NOTE_**: The `basePackageClasses` and `basePackages` are not required by default
+> **_NOTE_**: The `basePackageClasses` and `basePackages` are not required by default, but it must be used if you want to compile the Spring Native version
 
 The **Query Filter** object is an implementation of the `Specification` interface from JPA. To utilize it, your repository needs to extend the `JpaSpecificationExecutor` interface. This integration enables the Query Filter to work seamlessly with Spring Data JPA and perform dynamic filtering based on the user's input. By combining the Query Filter's custom filtering capabilities with the power of JPA's `Specification` and `JpaSpecificationExecutor`, you can efficiently retrieve data that meets the specified criteria.
 
@@ -197,12 +176,19 @@ Following the OpenAPI documentation, you have several options to filter on each 
 - **gte**: Greater or equal than
 - **lt**: Less than
 - **lte**: Less or equal than
-- **like**: Like _(for string operations)_
-- **starts**: Starts with _(for string operations)_
-- **ends**: Ends with _(for string opertions)_
+- **btw**: Between two parameters _(Example between two dates)_
+- **like**: Like for strings _(It performs a like '%?%')_
+- **nlike**: Not like for strings _(It performs a not like '%?%')_
+- **rlike**: Regular like for strings _(It performs a like '?')_
+- **starts**: Starts with for strings _(It performs a like '?%' )_
+- **ends**: Ends with _(It performs a like '%?')_
 - **in**: IN (in operator of SQL)
 - **nin**: Not IN (not it operator of SQL)
 - **null**: Is null (is null or is not null. The value must be `false` or `true`)
 - **ovlp**: Overlap _(for PostgreSQL arrays)_
+- **novlp**: Not overlap _(for PostgreSQL arrays)_
 - **containedBy**: Contained by _(for PostgreSQL arrays)_
+- **notContainedBy**: Not contained by _(for PostgreSQL arrays)_
+
+
 
