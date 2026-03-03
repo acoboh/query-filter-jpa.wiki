@@ -1,8 +1,5 @@
 # Introduction
 
-> [!CAUTION]
-> Starting from version 1.0.0, support for Spring Boot 2 is deprecated and will no longer be maintained. Please upgrade to Spring Boot 3 for continued support and compatibility.
-
 QueryFilterJPA is a library that enables the creation of powerful and customizable filters for Spring JPA queries using RHS Colon and LHS Brackets syntax. It allows developers to provide end users with flexible data querying capabilities, while keeping the implementation simple and maintainable. With just a few configuration classes, you can empower your APIs with advanced filtering options.
 
 # Features
@@ -13,17 +10,25 @@ QueryFilterJPA is a library that enables the creation of powerful and customizab
 * Create custom predicates for each query filter.
 * Expose filter documentation directly on your API endpoints.
 * Integrate extended OpenAPI documentation with QueryFilter specifications.
-* Full support for Spring Native on Spring Boot 3.
+* Full support for Spring Native on Spring Boot 3 and 4.
 
 # Installation
 
 Add the following dependency to your `pom.xml`:
 
 ```xml
+<!-- For Spring Boot 3 -->
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-3</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
+</dependency>
+
+<!-- For Spring Boot 4 -->
+<dependency>
+    <groupId>io.github.acoboh</groupId>
+    <artifactId>query-filter-jpa-4</artifactId>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -130,8 +135,9 @@ public interface PostBlogRepository extends JpaSpecificationExecutor<PostBlog>, 
 
 Now you can use the filter on the controller easily:
 
-```java
+## Single parameter  
 
+```java
 @RestController
 @RequestMapping("/posts")
 public class PostRestController {
@@ -151,6 +157,42 @@ With the `@QFParam` annotation, you can select the filter to be used. By utilizi
 
 The `@QFParam` annotation allows you to define a parameter in your controller method, which will be used to receive the filter provided by the client. The Query Filter library will handle the conversion of the client's filter into the `QueryFilter<PostBlog>` object, which can then be used for querying your data.
 
+> _**NOTE**_: The `@RequestParam` annotation should be parametrized with the `defaultValue = ""` option. If the filter is null, the `QueryFilter` object will be null and the default values will be ignored on the final specification query
+
+Now you can request and filter with the `filter` parameter:
+
+```
+GET /posts?filter=author=eq:acobo&likes=gte:3
+```
+
+## Multi-param
+
+You can also make a filter on a "multi-param" request.
+
+```java
+@RestController
+@RequestMapping("/posts")
+public class PostRestController {
+
+	@Autowired
+	private PostBlogRepository repository;
+
+	@GetMapping
+	public List<PostBlog> getPosts(
+			@QFMultiParam(PostFilterDef.class) QueryFilter<PostBlog> filter) {
+		return repository.findAll(filter);
+	}
+}
+```
+
+Now, all the fields allowed to be filter on the QFDefinitionClass, are converted on separated request parameters:
+
+```
+GET /posts?author=acobo&likes=gte:3
+```
+
+
+
 Once you have the `QueryFilter<PostBlog>` object, you have multiple options for using it:
 
 - Perform Operations with `filter` object: You can manually operate on the `filter` object to further customize the filtering behavior or perform additional actions.
@@ -158,7 +200,7 @@ Once you have the `QueryFilter<PostBlog>` object, you have multiple options for 
 
 Both approaches provide a straightforward and efficient way to work with the Query Filter and retrieve data according to the user's requirements.
 
-> _**NOTE**_: The `@RequestParam` annotation should be parametrized with the `defaultValue = ""` option. If the filter is null, the `QueryFilter` object will be null and the default values will be ignored on the final specification query
+
 
 If you need to manually create the `QueryFilter` object, You can do so easily. You can `@Autowired` the bean `QFProcessor<F,E>`. `F` will be the query filter definition class and `E` the entity class. With this bean you can call the method `QueryFilter<E> newQueryFilter(String input, QFParamType type)` which will return the `QueryFilter<E>` object ready for use.
 

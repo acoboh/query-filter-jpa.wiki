@@ -3,16 +3,29 @@ If you use Swagger-UI with OpenAPI 3 documentation, you can easily expose an aut
 The only thing you need to do is add the dependency for Query Filter OpenAPI library
 
 ```xml
+<!-- For Spring Boot 3 -->
 <dependency>
     <groupId>io.github.acoboh</groupId>
     <artifactId>query-filter-jpa-openapi-3</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
+</dependency>
+
+<!-- For Spring Boot 4 -->
+<dependency>
+    <groupId>io.github.acoboh</groupId>
+    <artifactId>query-filter-jpa-openapi-4</artifactId>
+    <version>2.0.0</version>
 </dependency>
 ```
 
 If you run again the project, the OpenAPI documentation will be generated successfully now.
 
-[[images/swagger-example-posts.png]]
+> Example of Single parameter
+[[images/swagger-single-posts.png]]
+
+> Example of multi parameter
+[[images/swagger-multi-example.png]]
+
 
 #### Common issues
 

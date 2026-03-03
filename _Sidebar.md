@@ -1,4 +1,5 @@
 * [Home](https://github.com/acoboh/query-filter-jpa/wiki)
+* [Single VS Multi Param](https://github.com/acoboh/query-filter-jpa/wiki/Single-vs-multiparam)
 * [String Filters](https://github.com/acoboh/query-filter-jpa/wiki/String-Filters)
 * [Filter Definition](https://github.com/acoboh/query-filter-jpa/wiki/Query-Filter-Annotations)
 * [JPA Relations](https://github.com/acoboh/query-filter-jpa/wiki/JPA-Relations)

@@ -49,7 +49,12 @@ You can use other operations. Examples:
 - `avgNote=gte:5`
 - `postType=ne:VIDEO`
 
+> **_NOTE_**: If you are using QFMultiParam, you can avoid the eq operation because it will be applied by default.
+> Example: `author=eq:acobo` will be the same as `author=acobo`.
+
 ## LHS Brackets
+
+### For QFParam
 
 The syntax of this standard is the following one:
 
@@ -74,6 +79,35 @@ You can use other operations. Examples:
 - `avgNote[gte]=5`
 - `postType[ne]=VIDEO`
 
+### For QFMultiParam
+
+The syntax of this standard is the following one:
+
+```log
+<field>=[<operation>]<value>
+```
+
+An example could be:
+
+```log
+author=[eq]acobo
+```
+
+The filter will produce an SQL query like:
+
+```sql
+SELECT * FROM posts WHERE author = 'acobo'
+```
+
+You can use other operations. Examples:
+
+- `avgNote=[gte]5`
+- `postType=[ne]VIDEO`
+
+> **_NOTE_**: If you are using QFMultiParam, you can avoid the eq operation because it will be applied by default.
+> Example: `author=eq:acobo` will be the same as `author=acobo`.
+
+
 ## Sort results
 
 If you want to sort, you can do it with the following syntax:
@@ -94,6 +128,8 @@ sort=+author
 ```
 
 ## Concatenate multiple filters
+
+> **_NOTE_**: This is only allowed for `QFParam` filters.
 
 If you want to concatenate multiple filters, you can easily do it with the `&` operator.
 
